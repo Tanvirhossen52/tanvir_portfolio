@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+  --color-emerald-base: #07100d;
+  --color-emerald-surface: #0b1512;
+  --color-emerald-accent: #10b981;
+}
+
+:root {
+  --bg-primary: #07100d;
+  --bg-secondary: #0b1512;
+  --emerald-accent: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.25);
+  --card-bg: rgba(11, 21, 18, 0.65);
+  --card-border: rgba(16, 185, 129, 0.18);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+.light {
+  --bg-primary: #f4f7f6;
+  --bg-secondary: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(16, 185, 129, 0.3);
+  --text-main: #111827;
+  --text-muted: #4b5563;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.3);
+    color: #ffffff;
+  }
+}
+
+.bg-emerald-grid {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-outline-emerald {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #10b981;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #134e4a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Subtle Box-Box Architectural Grid Background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Light Mode-এ গ্রিড লাইনগুলো আরেকটু হালকা ও ক্লিন রাখতে */
+[data-theme="light"] .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+}
+
+/* চারপাশের এজগুলো স্মুথলি মিলিয়ে দেওয়ার জন্য মাস্ক (Pro Look) */
+.bg-grid-fade {
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 50%, transparent 100%);
+}
