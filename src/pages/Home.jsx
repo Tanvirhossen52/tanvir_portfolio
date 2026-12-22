@@ -1,4 +1,4 @@
-import React from "react";
+
 import Navbar from "../components/Navbar";
 import Hero from "../sections/Hero";
 import About from "../sections/About";
@@ -7,10 +7,12 @@ import Skills from "../sections/Skills";
 import Projects from "../sections/Projects";
 import Contact from "../sections/Contact";
 import Footer from "../components/Footer";
+import Blog from "../sections/Blog";
+import VideoResume from "../sections/VideoResume";
 
 export default function Home({ theme, onToggleTheme }) {
   return (
-    <div className="relative min-h-screen font-[Poppins] bg-(--bg-primary) text-var(--text-main) selection:bg-emerald-500/30 selection:text-emerald-200 transition-colors duration-300 overflow-x-hidden">
+    <div className="relative  font-[Poppins] bg-(--bg-primary) text-var(--text-main) selection:bg-emerald-500/40 selection:text-emerald-800 transition-colors duration-300 overflow-x-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-grid-pattern bg-grid-fade"
@@ -25,6 +27,8 @@ export default function Home({ theme, onToggleTheme }) {
           <Education />
           <Skills />
           <Projects />
+          <Blog />
+          <VideoResume />
           <Contact />
         </main>
 

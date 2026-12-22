@@ -26,7 +26,10 @@ export default function Hero() {
      {/* Ambient Emerald Glow */}
       <div
         aria-hidden="true"
-        className="emerald-radial-glow pointer-events-none absolute -top-24 right-0 lg:right-12 w-85 sm:w-120 h-85 sm:h-120 rounded-full blur-2xl"
+  className="emerald-radial-glow pointer-events-none absolute
+             -top-24 right-0 lg:right-12
+             w-85 sm:w-120 h-85 sm:h-120
+             rounded-full blur-2xl"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,7 +37,7 @@ export default function Hero() {
           {/* Left Column: Intro, Value Proposition & CTAs */}
           <div className="lg:col-span-7 space-y-6 text-left">
             {/* Role Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs sm:text-sm font-medium">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-(--text-accent) text-xs sm:text-sm font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-400 status-dot-glow" />
               <span>Full-Stack Web Developer</span>
             </div>
@@ -48,9 +51,9 @@ export default function Hero() {
                 </span>
               </p>
 
-              <h1 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight leading-[1.12] text-(--text-main)">
+              <h1 className="text-2xl sm:text-3xl xl:text-5xl font-extrabold tracking-tight leading-[1.12] text-(--text-main)">
                 Building Reliable{" "}
-                <span className="text-emerald-500">Full-Stack</span>{" "}
+                <span className="text-(--text-accent)">Full-Stack</span>{" "}
                 <span className="text-outline-emerald block sm:inline">
                  <br /> Web Systems
                 </span>
@@ -171,7 +174,7 @@ export default function Hero() {
               <div className="relative glass-card rounded-3xl p-3">
                 {/* Minimal Empty Portrait Area (Ready for your photo) */}
                 <div className="relative rounded-2xl overflow-hidden border border-(--card-border) bg-emerald-950/15 aspect-[4/4.6]">
-                  {/* Place your <img /> here */}
+                  <img src="/public/images/profile.jpg" alt="" srcset="" />
                 </div>
 
                 {/* Single Understated Footer Strip */}

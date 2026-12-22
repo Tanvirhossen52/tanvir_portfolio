@@ -9,7 +9,7 @@ import {
 import { projectsData } from "../data/projects";
 
 const filters = [
-  { id: "all", label: "Top 4 Showcase" },
+  { id: "all", label: "Top 2 Showcase" },
   { id: "backend", label: "Backend & API" },
   { id: "frontend", label: "Frontend & App" },
 ];
@@ -20,14 +20,16 @@ export default function Projects() {
   // Always cap at 4 best projects
   const topFour = projectsData.slice(0, 4);
 
-  const filteredProjects = topFour.filter((project) => {
-    if (activeFilter === "all") return true;
-    const cat = project.category.toLowerCase();
-    if (activeFilter === "backend") {
-      return cat.includes("backend") || cat.includes("api");
-    }
-    return cat.includes("frontend") || cat.includes("full-stack");
-  });
+ const filteredProjects =
+    activeFilter === "all"
+      ? topFour.slice(0, 2)
+      : topFour.filter((project) => {
+          const cat = project.category.toLowerCase();
+          if (activeFilter === "backend") {
+            return cat.includes("backend") || cat.includes("api");
+          }
+          return cat.includes("frontend") || cat.includes("full-stack");
+        });
 
   return (
     <section
@@ -36,27 +38,25 @@ export default function Projects() {
     >
       {/* Subtle Ambient Glow */}
       <div
-        aria-hidden="true"
-        className="emerald-radial-glow pointer-events-none absolute top-1/3 -right-24 w-380px h-[380px rounded-full blur-3xl opacity-60"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(16,185,129,.14),transparent_55%)]"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative   max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6  mb-4 sm:mb-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium tracking-wide uppercase mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-(--text-accent) text-xs font-medium tracking-wide uppercase mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
               <span>Selected Work</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-var(--text-main) leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight text-var(--text-main) leading-tight">
               Featured{" "}
               <span className="text-outline-emerald">Engineering</span>{" "}
-              <span className="text-emerald-400">Projects</span>
+              <span className="text-(--text-accent)">Projects</span>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-var(--text-muted) leading-relaxed">
-              Curated to highlight my strongest work—capped at 4 top projects so
+            <p className="mt-2 text-sm sm:text-base text-var(--text-muted) leading-relaxed">
               every slot represents real architecture, clean execution, and
               practical value.
             </p>
@@ -73,7 +73,7 @@ export default function Projects() {
                   onClick={() => setActiveFilter(tab.id)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-emerald-500 text-#07100D border-emerald-400 font-semibold shadow-[0_0_20px_rgba(16,185,129,0.25)]"
+                      ? "bg-emerald-600 text-#07100D border-emerald-500 font-semibold shadow-[0_0_20px_rgba(16,185,129,0.25)]"
                       : "bg-var(--card-bg) text-var(--text-muted) border-var(--card-border) hover:border-emerald-500/40 hover:text-emerald-400"
                   }`}
                 >
@@ -84,29 +84,34 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* 2x2 Curated Grid (Max 4 Projects) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* 2x2 Curated Grid (Max 2 Projects) */}
+        <div className="grid grid-cols-1   md:grid-cols-2 gap-4">
           {filteredProjects.map((project) => {
             const isSlotReserved = Boolean(project.isPlaceholder);
 
             return (
               <article
                 key={project.id}
-                className={`glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                style={{
+    border: isSlotReserved
+      ? "1.5px dashed rgba(16, 185, 129, 0.4)"
+      : "1px solid rgba(16, 185, 129, 0.2)",
+  }}
+                className={`glass-card  rounded-3xl p-4      flex flex-col bg-emerald-400/10 justify-between transition-all duration-300 ${
                   isSlotReserved
-                    ? "border-dashed opacity-85 hover:opacity-100"
-                    : "hover:border-emerald-500/45"
+                    ? "opacity-85 hover:opacity-100"
+      : "hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)]"
                 }`}
               >
-                <div>
+                <div >
                   {/* Top Bar: Slot Number, Category & Status */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                  <div className="flex  flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 font-bold text-xs">
+                      <span className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-(--text-accent) font-bold text-xs">
                         0{project.id}
                       </span>
                       <div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-(--text-accent)">
                           {isSlotReserved ? (
                             <FiClock className="w-3.5 h-3.5" />
                           ) : (
@@ -121,7 +126,7 @@ export default function Projects() {
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border ${
                         isSlotReserved
                           ? "bg-var(--bg-secondary) text-var(--text-muted) border-var(--card-border)"
-                          : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                          : "bg-emerald-500/15 text-(--text-accent) border-emerald-500/30"
                       }`}
                     >
                       {!isSlotReserved && (
@@ -132,12 +137,10 @@ export default function Projects() {
                   </div>
 
                   {/* Title & Subtitle */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-var(--text-main) leading-snug">
+                  <h3 className="text-md sm:text-xl font-bold text-var(--text-main) leading-snug">
                     {project.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-emerald-400/90 mt-1">
-                    {project.subtitle}
-                  </p>
+                 
 
                   {/* Description */}
                   <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-var(--text-muted)">
@@ -146,7 +149,7 @@ export default function Projects() {
                 </div>
 
                 {/* Bottom: Tech Stack & Links */}
-                <div className="mt-6 pt-5 border-t border-var(--card-border) space-y-4">
+                <div className="mt-3 pt-4 border-t border-var(--card-border) space-y-4">
                   <div className="flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
@@ -165,7 +168,7 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-(--text-accent) hover:text-emerald-300 transition-colors"
                         >
                           <FiExternalLink className="w-4 h-4" />
                           <span>Live Demo</span>

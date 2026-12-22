@@ -65,13 +65,12 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-4 sm:py-6 lg:py-10">
       <div
-        aria-hidden="true"
         className="emerald-radial-glow pointer-events-none absolute top-1/4 -left-24 w-100 h-100 rounded-full blur-3xl opacity-65"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-widest uppercase mb-4">
+        <div className="max-w-2xl ">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-(--text-accent) text-xs font-semibold tracking-widest uppercase mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
             <span>GET IN TOUCH</span>
           </div>
@@ -79,7 +78,7 @@ export default function Contact() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-(--text-main) leading-[1.15]">
             Let's Build{" "}
             <span className="text-outline-emerald">Reliable</span>{" "}
-            <span className="text-emerald-400">Systems</span>
+            <span className="text-(--text-accent)">Systems</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-(--text-muted) leading-relaxed">
@@ -90,8 +89,8 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Info Card */}
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="space-y-2 pb-4 border-b border-(--card-border)">
+          <div className="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+            {/* <div className="space-y-2 pb-4 border-b border-(--card-border)">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/12 text-emerald-400 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
                 <span>Open to Roles, Internships &amp; Remote</span>
@@ -103,48 +102,48 @@ export default function Contact() {
                 Full-Stack Web Developer building with React, TypeScript,
                 Node.js, Express, and PostgreSQL.
               </p>
-            </div>
+            </div> */}
 
             <div className="space-y-4 text-sm">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-(--text-accent) shrink-0">
                   <FiMapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-(--text-accent)">
                     Location
                   </div>
-                  <div className="text-(--text-main) font-medium mt-0.5">
+                  <div className="font-medium mt-0.5">
                     Saudi Arabia &bull; Remote Available
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-(--text-accent) shrink-0">
                   <FiBriefcase className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-(--text-accent)">
                     Focus
                   </div>
-                  <div className="text-(--text-main) font-medium mt-0.5">
+                  <div className="font-medium mt-0.5">
                     Software Developer Roles &amp; Internships / Remote
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-(--text-accent) shrink-0">
                   <FiMail className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-(--text-accent)">
                     Email
                   </div>
                   <a
                     href="mailto:tanvir.hossen.dev@example.com"
-                    className="font-mono text-(--text-main) hover:text-emerald-400 transition-colors mt-0.5 block"
+                    className="font-mono hover:text-emerald-400 transition-colors mt-0.5 block"
                   >
                     tanvir.hossen.dev@example.com
                   </a>
@@ -157,7 +156,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/tanvir-hossen-dev"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/12 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500 hover:text-emerald-base transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/12 text-(--text-accent) border border-emerald-500/35 hover:bg-emerald-500 hover:text-emerald-base transition-all"
               >
                 <FiLinkedin className="w-4 h-4" />
                 <span>LinkedIn</span>
@@ -212,7 +211,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-(--bg-secondary) text-(--text-main) border border-(--card-border) focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-(--bg-secondary) text-(--text-main) border border-(--card-border) focus:outline-none focus:border-emerald-600"
                   />
                   {errors.email && (
                     <p className="text-xs text-rose-400 mt-1">{errors.email}</p>
@@ -220,25 +219,10 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-(--text-main) mb-1.5">
-                  Subject / Inquiry Type
-                </label>
-                <select
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-[var(--bg-secondary)] text-[var(--text-main)] border border-[var(--card-border)] focus:outline-none focus:border-emerald-500"
-                >
-                  <option value="Full-Stack Developer Role">Full-Stack Developer Role</option>
-                  <option value="Software Engineering Internship">Software Engineering Internship</option>
-                  <option value="Remote / Freelance Collaboration">Remote / Freelance Collaboration</option>
-                  <option value="General Inquiry">General Inquiry</option>
-                </select>
-              </div>
+              
 
               <div>
-                <label className="block text-xs font-semibold text-[var(--text-main)] mb-1.5">
+                <label className="block text-xs font-semibold text-(--text-main) mb-1.5">
                   Message *
                 </label>
                 <textarea
@@ -247,7 +231,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Share role details, timeline, or collaboration scope..."
-                  className="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-[var(--bg-secondary)] text-[var(--text-main)] border border-[var(--card-border)] focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-(--bg-secondary) text-(--text-main) border border-(--card-border) focus:outline-none focus:border-emerald-500"
                 />
                 {errors.message && (
                   <p className="text-xs text-rose-400 mt-1">{errors.message}</p>
@@ -256,7 +240,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-[#07100D] hover:bg-emerald-400 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-emerald-base hover:bg-emerald-400 transition-all cursor-pointer"
               >
                 <span>Send Message</span>
                 <FiSend className="w-4 h-4" />

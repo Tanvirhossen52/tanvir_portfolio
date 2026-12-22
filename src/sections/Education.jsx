@@ -1,16 +1,15 @@
 import React from "react";
 import {
-  FiBookOpen,
-  FiCode,
   FiAward,
+  FiBookOpen,
   FiCalendar,
   FiCheckCircle,
+  FiCode,
   FiLayers,
 } from "react-icons/fi";
 
 const educationData = [
   {
-    id: 1,
     status: "Ongoing",
     period: "2026 — Present",
     degree: "Next Level Web Development (Batch 8)",
@@ -18,168 +17,180 @@ const educationData = [
     type: "Full-Stack Specialization",
     icon: FiCode,
     description:
-      "Intensive full-stack web engineering program focused on type-safe development, modular backend architecture, and relational database design.",
+      "An intensive full-stack program focused on type-safe development, modular backend architecture, and relational database design.",
     highlights: [
-      "TypeScript & modular Express.js REST API architecture",
-      "PostgreSQL, NeonDB & raw SQL query optimization",
-      "Database normalization (0NF to 3NF) & ERD modeling",
-      "JWT authentication & role-based access control",
+      "TypeScript & modular Express.js APIs",
+      "PostgreSQL, NeonDB & raw SQL",
+      "Database normalization from 0NF to 3NF",
+      "JWT authentication & role-based access",
     ],
   },
-  {
-    id: 2,
-    status: "Completed",
-    period: "Completed",
-    degree: "Computer Application",
-    institution: "Technical Training Institute",
-    type: "Technical Course",
-    icon: FiLayers,
-    description:
-      "Built foundational computer literacy, structured office productivity, system operation workflows, and practical everyday troubleshooting.",
-    highlights: [
-      "Operating system fundamentals, utilities & file management",
-      "Structured documentation, spreadsheets & data organization",
-      "Basic networking & hands-on system troubleshooting",
-    ],
-  },
-  {
-    id: 3,
-    status: "Completed",
-    period: "Completed",
-    degree: "Higher Secondary Certificate (HSC)",
-    institution: "Higher Secondary College • Education Board",
-    type: "Academic Qualification",
-    icon: FiBookOpen,
-    description:
-      "Completed higher secondary education, establishing analytical discipline, structured study habits, and a solid academic foundation.",
-    highlights: [
-      "Analytical & structured problem-solving foundation",
-      "Disciplined learning habits carried into technical training",
-    ],
-  },
+{
+  status: "Completed",
+  period: "Completed",
+  gpa: "A+",
+  degree: "Computer Application",
+  institution: "Technical Training Institute",
+  type: "Technical Course",
+  icon: FiLayers,
+  description:
+    "Built foundational computer literacy, productivity, system operation, and practical troubleshooting skills.",
+},
+{
+  status: "Completed",
+  period: "Completed",
+  gpa: "A-",
+  degree: "Higher Secondary Certificate",
+  institution: "Higher Secondary College",
+  type: "Academic Qualification",
+  icon: FiBookOpen,
+  description:
+    "Established analytical discipline, structured study habits, and a strong academic foundation.",
+},
 ];
 
 export default function Education() {
+  const currentEducation = educationData[0];
+  const completedEducation = educationData.slice(1);
+  const CurrentIcon = currentEducation.icon;
+
   return (
     <section
       id="education"
-      className="relative overflow-hidden py-16  py-4 sm:py-6 lg:py-10"
+      className="relative overflow-hidden min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] flex items-center py-4 lg:py-5"
     >
-      {/* Subtle Ambient Emerald Radial Glow */}
       <div
         aria-hidden="true"
-        className="emerald-radial-glow pointer-events-none absolute top-1/3 -right-24 w-[400px] h-[400px] rounded-full blur-3xl opacity-65"
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-60 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18)_0%,rgba(16,185,129,0.04)_45%,transparent_70%)]"
       />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
-            <span>Academic & Training</span>
+      <div className="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        {/* Compact header */}
+        <div className="max-w-3xl mb-4 lg:mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            Academic & Training
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-main)] leading-[1.15]">
+          <h2 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight text-(--text-main)">
             Education &{" "}
             <span className="text-outline-emerald">Continuous</span>{" "}
-            <span className="text-emerald-500">Learning</span>
+            <span className="text-(--text-accent)">Learning</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-            A structured progression from higher secondary academics and
-            practical computer application fundamentals to specialized
-            full-stack web engineering.
+          <p className="mt-2 text-sm text-(--text-muted) max-w-2xl leading-relaxed">
+            A structured progression from academic study and computer
+            fundamentals to specialized full-stack web engineering.
           </p>
         </div>
 
-        {/* Vertical Timeline */}
-        <div className="relative space-y-6 sm:space-y-8">
-          {educationData.map((item, idx) => {
-            const Icon = item.icon;
-            const isOngoing = item.status === "Ongoing";
-            const isLast = idx === educationData.length - 1;
-
-            return (
-              <div key={item.id} className="relative sm:pl-16 group">
-                {/* Timeline Connector Line */}
-                {!isLast && (
-                  <div
-                    aria-hidden="true"
-                    className="hidden sm:block absolute left-6 top-16 -bottom-8 w-px bg-gradient-to-b from-emerald-500/50 to-emerald-500/15"
-                  />
-                )}
-
-                {/* Timeline Node */}
-                <div
-                  className={`hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-2xl items-center justify-center border transition-all duration-300 ${
-                    isOngoing
-                      ? "bg-emerald-500/15 border-emerald-400/60 text-emerald-400 shadow-[0_0_24px_rgba(16,185,129,0.22)]"
-                      : "bg-[var(--card-bg)] border-[var(--card-border)] text-emerald-400/90 group-hover:border-emerald-500/45"
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
+        {/* Main content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+          {/* Current education */}
+          <article className="lg:col-span-7 rounded-3xl border border-(--card-border) bg-(--card-bg) backdrop-blur-xl p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-(--card-border)">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                  <CurrentIcon className="w-4 h-4" />
                 </div>
 
-                {/* Education Glass Card */}
-                <article className="glass-card rounded-3xl p-6 sm:p-8">
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                    <div className="space-y-1.5">
-                      <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-500">
-                        <FiAward className="w-3.5 h-3.5" />
-                        <span>{item.type}</span>
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
-                        {item.degree}
-                      </h3>
-
-                      <p className="text-sm font-medium text-[var(--text-muted)]">
-                        {item.institution}
-                      </p>
-                    </div>
-
-                    {/* Period & Status Badges */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--bg-secondary)] border border-[var(--card-border)] text-[var(--text-muted)]">
-                        <FiCalendar className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>{item.period}</span>
-                      </span>
-
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
-                          isOngoing
-                            ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/35"
-                            : "bg-emerald-500/5 text-[var(--text-muted)] border-[var(--card-border)]"
-                        }`}
-                      >
-                        {isOngoing && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
-                        )}
-                        <span>{item.status}</span>
-                      </span>
-                    </div>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    <FiAward className="w-3.5 h-3.5" />
+                    {currentEducation.type}
                   </div>
 
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--text-muted)] mb-5 max-w-3xl">
-                    {item.description}
+                  <h3 className="text-lg sm:text-xl font-bold text-(--text-main) mt-1">
+                    {currentEducation.degree}
+                  </h3>
+
+                  <p className="text-xs text-(--text-muted) mt-0.5">
+                    {currentEducation.institution}
                   </p>
-
-                  {/* Check-Marked Highlights */}
-                  <div className="pt-4 border-t border-[var(--card-border)] grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                    {item.highlights.map((point) => (
-                      <div
-                        key={point}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-main)]/90"
-                      >
-                        <FiCheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span>{point}</span>
-                      </div>
-                    ))}
-                  </div>
-                </article>
+                </div>
               </div>
-            );
-          })}
+
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-(--card-border) bg-(--bg-secondary) text-(--text-muted)">
+                  <FiCalendar className="w-3.5 h-3.5 text-emerald-500" />
+                  {currentEducation.period}
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/35">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 status-dot-glow" />
+                  Ongoing
+                </span>
+              </div>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-(--text-muted)">
+              {currentEducation.description}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 pt-4 border-t border-(--card-border)">
+              {currentEducation.highlights.map((point) => (
+                <div
+                  key={point}
+                  className="flex items-start gap-2 text-xs sm:text-sm text-(--text-main)"
+                >
+                  <FiCheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* Completed education */}
+          <article className="lg:col-span-5 rounded-3xl border border-(--card-border) bg-(--card-bg) backdrop-blur-xl p-4 sm:p-5">
+            <div className="flex items-center justify-between pb-3 border-b border-(--card-border)">
+              <h3 className="text-lg font-bold text-(--text-main)">
+                Completed Education
+              </h3>
+
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                2 Qualifications
+              </span>
+            </div>
+
+            <div className="space-y-3 mt-3">
+              {completedEducation.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.degree}
+                    className="rounded-2xl border border-(--card-border) bg-emerald-500/5 p-3"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="text-sm font-bold text-(--text-main)">
+                            {item.degree}
+                          </h4>
+                              <span className="inline-flex items-center px-2 py-1 rounded-lg text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+    GPA: {item.gpa}
+  </span>
+                          
+                        </div>
+
+                        <p className="text-xs text-(--text-muted) mt-0.5">
+                          {item.institution}
+                        </p>
+
+                        <p className="text-xs text-(--text-muted) leading-relaxed mt-2">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
         </div>
       </div>
     </section>
