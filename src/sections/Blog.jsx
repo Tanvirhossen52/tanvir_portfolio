@@ -97,8 +97,8 @@ export default function Blog() {
                 key={s.title}
                 className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white/90 transition hover:-translate-y-1 hover:border-emerald-600 hover:shadow-2xl hover:shadow-black/20 dark:border-emerald-900/60 dark:bg-[#0d1f19]/90"
               >
-                <div className={`relative grid h-32 place-items-center bg-gradient-to-br ${s.gradient} text-white`}>
-                  <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.18)_1.2px,transparent_1.4px)] [background-size:18px_18px]" />
+                <div className={`relative grid h-32 place-items-center bg-linear-to-br ${s.gradient} text-white`}>
+                  <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.18)_1.2px,transparent_1.4px)] bg-size-[18px_18px]" />
                   <span className="absolute left-3.5 top-3.5 rounded-full bg-black/40 px-3 py-1 text-[11px] font-semibold tracking-wider backdrop-blur">
                     {s.category}
                   </span>

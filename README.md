@@ -5,7 +5,7 @@ A modern, responsive personal portfolio web application built with **React (Vite
 ---
 
 ## 🌐 Live Demo
-- **Portfolio Website:** https://your-portfolio-link.vercel.app *(এখানে আপনার লাইভ লিংক বসিয়ে নেবেন)*
+- **Portfolio Website:**https://tanvir-portfolio-mocha-one.vercel.app/*
 
 ---
 
@@ -32,22 +32,34 @@ A modern, responsive personal portfolio web application built with **React (Vite
 
 ```text
 src/
+├── assets/
+├── components/
+│   ├── Navbar.jsx
+│   ├── Footer.jsx
+│   ├── ThemeToggle.jsx
+│   ├── ProjectCard.jsx
+│   └── BlogCard.jsx
 ├── data/
-│   ├── skills.js       # Categorized core skills & learning roadmap
-│   └── projects.js     # Curated top 4 projects data
+│   ├── projects.js
+│   ├── skills.js
+│   └── blogs.js
+├── pages/
+│   └── Home.jsx
+├── routes/
+│   └── AppRouter.jsx
 ├── sections/
-│   ├── Navbar.jsx      # Navigation & theme toggle
-│   ├── Hero.jsx        # Introduction & primary CTA
-│   ├── About.jsx       # Background & engineering mindset
-│   ├── Education.jsx   # Academic & technical learning path
-│   ├── Skills.jsx      # Technical stack & roadmap display
-│   ├── Projects.jsx    # Featured projects showcase
-│   ├── Contact.jsx     # Contact details & outreach section
-│   └── Footer.jsx      # Footer links & copyright
-├── App.jsx             # Root component & layout composition
-├── index.css           # Tailwind CSS v4 & theme CSS variables
-└── App.css             # Custom utility & glassmorphism styles
-```
+│   ├── Hero.jsx
+│   ├── About.jsx
+│   ├── Education.jsx
+│   ├── Skills.jsx
+│   ├── Projects.jsx
+│   ├── Blog.jsx
+│   ├── VideoResume.jsx
+│   └── Contact.jsx
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
 
 ---
 

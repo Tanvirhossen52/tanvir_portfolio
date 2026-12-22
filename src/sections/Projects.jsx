@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FiFolder,
   FiExternalLink,
@@ -50,13 +50,13 @@ export default function Projects() {
               <span>Selected Work</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight text-var(--text-main) leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight text-(--text-main) leading-tight">
               Featured{" "}
               <span className="text-outline-emerald">Engineering</span>{" "}
               <span className="text-(--text-accent)">Projects</span>
             </h2>
 
-            <p className="mt-2 text-sm sm:text-base text-var(--text-muted) leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-(--text-muted) leading-relaxed">
               every slot represents real architecture, clean execution, and
               practical value.
             </p>
@@ -73,8 +73,8 @@ export default function Projects() {
                   onClick={() => setActiveFilter(tab.id)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-emerald-600 text-#07100D border-emerald-500 font-semibold shadow-[0_0_20px_rgba(16,185,129,0.25)]"
-                      : "bg-var(--card-bg) text-var(--text-muted) border-var(--card-border) hover:border-emerald-500/40 hover:text-emerald-400"
+                      ? "bg-emerald-600 text-emerald-base border-emerald-500 font-semibold shadow-[0_0_20px_rgba(16,185,129,0.25)]"
+                      : "bg-(--card-bg) text-(--text-muted) border-(--card-border) hover:border-emerald-500/40 hover:text-emerald-400"
                   }`}
                 >
                   {tab.label}
@@ -100,7 +100,7 @@ export default function Projects() {
                 className={`glass-card  rounded-3xl p-4      flex flex-col bg-emerald-400/10 justify-between transition-all duration-300 ${
                   isSlotReserved
                     ? "opacity-85 hover:opacity-100"
-      : "hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)]"
+      : "hover:-translate-y-1 duration-300 transition-all hover:shadow-[0_10px_30px_rgba(16,185,129,0.15)]"
                 }`}
               >
                 <div >
@@ -125,7 +125,7 @@ export default function Projects() {
                     <span
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border ${
                         isSlotReserved
-                          ? "bg-var(--bg-secondary) text-var(--text-muted) border-var(--card-border)"
+                          ? "bg-(--bg-secondary) text-(--text-muted) border-(--card-border)"
                           : "bg-emerald-500/15 text-(--text-accent) border-emerald-500/30"
                       }`}
                     >
@@ -137,24 +137,24 @@ export default function Projects() {
                   </div>
 
                   {/* Title & Subtitle */}
-                  <h3 className="text-md sm:text-xl font-bold text-var(--text-main) leading-snug">
+                  <h3 className="text-md sm:text-xl font-bold text-(--text-main) leading-snug">
                     {project.title}
                   </h3>
                  
 
                   {/* Description */}
-                  <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-var(--text-muted)">
+                  <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-(--text-muted)">
                     {project.description}
                   </p>
                 </div>
 
                 {/* Bottom: Tech Stack & Links */}
-                <div className="mt-3 pt-4 border-t border-var(--card-border) space-y-4">
+                <div className="mt-3 pt-4 border-t border-(--card-border) space-y-4">
                   <div className="flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-var(--bg-secondary) text-[var(--text-main)/85 border border-var(--card-border)"
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-(--bg-secondary) text-(--text-main) border border-(--card-border)"
                       >
                         {tech}
                       </span>
@@ -180,7 +180,7 @@ export default function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-var(--text-muted) hover:text-var(--text-main) transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-(--text-muted) hover:text-(--text-main) transition-colors"
                         >
                           <FiGithub className="w-4 h-4" />
                           <span>Source Code</span>
@@ -188,7 +188,7 @@ export default function Projects() {
                       )}
                     </div>
                   ) : (
-                    <div className="inline-flex items-center gap-2 text-xs text-var(--text-muted)">
+                    <div className="inline-flex items-center gap-2 text-xs text-(--text-muted)">
                       <FiFolder className="w-3.5 h-3.5 text-emerald-400" />
                       <span>
                         Replace this slot in{" "}

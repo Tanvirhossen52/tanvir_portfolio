@@ -1,5 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
+import profile from  "../assets/p-1.jpg"
 import {
   FiArrowRight,
   FiDownload,
@@ -160,7 +160,7 @@ export default function Hero() {
                 </span>
               </div>
           {/* Right Column: Minimalistic Frosted Glassmorphic Portrait Card */}
-          <div className="lg:col-span-5 relative flex justify-center">
+          <div className="relative flex justify-center">
             <div className="relative w-full max-w-90 sm:max-w-97.5">
               {/* Subtle Ambient Emerald Radial Glow */}
               <div
@@ -172,7 +172,7 @@ export default function Hero() {
               <div className="relative glass-card rounded-3xl p-3">
                 {/* Minimal Empty Portrait Area (Ready for your photo) */}
                 <div className="relative rounded-2xl overflow-hidden border border-(--card-border) bg-emerald-950/15 aspect-[4/4.6]">
-                  <img src="/public/images/profile.jpg" alt="" srcset="" />
+                  <img src={profile} alt="Tanvir Hossen, a full-stack developer, poses for a professional portrait against a simple background, with a confident and approachable expression." />
                 </div>
 
                 {/* Single Understated Footer Strip */}

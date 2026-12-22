@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FiMapPin,
   FiBriefcase,
@@ -15,6 +15,8 @@ const initialForm = {
   subject: "Full-Stack Developer Role",
   message: "",
 };
+
+const CONTACT_EMAIL = "tanvirevan565291@gmail.com";
 
 export default function Contact() {
   const [formData, setFormData] = useState(initialForm);
@@ -55,8 +57,14 @@ export default function Contact() {
       return;
     }
 
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+    );
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSubmittedMessage(
-      `Thank you,${formData.name.trim()}. Your ${formData.subject} inquiry has been prepared for Tanvir Hossen.`
+      `Thank you, ${formData.name.trim()}. Your email app has been opened with the inquiry prepared for Tanvir Hossen.`
     );
     setFormData(initialForm);
     setErrors({});
@@ -142,10 +150,10 @@ export default function Contact() {
                     Email
                   </div>
                   <a
-                    href="mailto:tanvir.hossen.dev@example.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="font-mono hover:text-emerald-400 transition-colors mt-0.5 block"
                   >
-                    tanvirevan565291@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
                 </div>
               </div>

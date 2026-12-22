@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Link } from "react-router-dom";
 import {
   FiSearch,
@@ -36,7 +36,7 @@ export default function About() {
   return (
     <section
   id="about"
-  className="relative overflow-hidden min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] flex items-center py-4 lg:py-5"
+  className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center py-4 lg:py-5"
 >
   <div
     aria-hidden="true"
@@ -58,10 +58,7 @@ export default function About() {
         <span className="text-outline-emerald">Database</span>
       </h2>
 
-      <p className="mt-2 text-sm text-(--text-muted) max-w-2xl leading-relaxed">
-        Combining hands-on industrial troubleshooting with modern full-stack
-        engineering to create reliable and maintainable applications.
-      </p>
+     
     </div>
 
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
