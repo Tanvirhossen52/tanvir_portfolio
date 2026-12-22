@@ -12,9 +12,9 @@ import {
 } from "react-icons/fi";
 
 const quickHighlights = [
-  { icon: FiLayers, label: "React & TypeScript UI" },
-  { icon: FiServer, label: "Node & Express APIs" },
-  { icon: FiDatabase, label: "PostgreSQL & NeonDB" },
+  { icon: FiLayers, label: "AI Workflows & RAG" },
+  { icon: FiServer, label: "Full-Stack SaaS Architecture" },
+  { icon: FiDatabase, label: "Docker · NGINX · AWS · CI/CD" },
 ];
 
 export default function Hero() {
@@ -52,25 +52,23 @@ export default function Hero() {
               </p>
 
               <h1 className="text-2xl sm:text-3xl xl:text-5xl font-extrabold tracking-tight leading-[1.12] text-(--text-main)">
-                Building Reliable{" "}
-                <span className="text-(--text-accent)">Full-Stack</span>{" "}
+                FULL-STACK   {" "}
+                <span className="text-(--text-accent)">ENGINEER</span>{" "}
                 <span className="text-outline-emerald block sm:inline">
-                 <br /> Web Systems
+                 <br /> SaaS & AUTOMATION
                 </span>
               </h1>
             </div>
 
             {/* Value Proposition & Career Transition */}
             <p className="text-base leading-relaxed text-(--text-muted) max-w-2xl">
-              Transitioning from hands-on industrial plant operation and
-              troubleshooting in Saudi Arabia into software engineering. I craft
-              responsive interfaces with{" "}
+              I help businesses replace manual work with reliable SaaS apps, custom AI workflows, and scalable web systems—built end-to-end with {" "}
               <span className="text-(--text-main) font-medium">
-                React, TypeScript, and Tailwind CSS
-              </span>{" "}
-              and design structured backend APIs and relational databases with{" "}
+                React, TypeScript, Next.js, 
+              </span>
+              
               <span className="text-(--text-main) font-medium">
-                Node.js, Express, and PostgreSQL
+                Node/NestJS, Express, PostgreSQL,and vector search.
               </span>
               .
             </p>
@@ -81,7 +79,7 @@ export default function Hero() {
               {quickHighlights.map(({ icon: Icon, label }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-(--text-main)"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-(--text-main)"
                 >
                   <Icon className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>{label}</span>
@@ -114,7 +112,7 @@ export default function Hero() {
             
 
               <a
-                href="https://github.com"
+                href="https://github.com/Tanvirhossen52"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub Profile"
@@ -124,7 +122,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://linkedin.com/in/tanvir-hossen-dev"
+               href="https://www.linkedin.com/in/tanvir-hossen-dev"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn Profile"

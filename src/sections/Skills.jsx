@@ -102,11 +102,11 @@ export default function Skills() {
               </div>
 
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
+                <h3 className="text-xl sm:text-2xl font-bold text-(--text-main)">
                   {activeCategory.label}
                 </h3>
 
-                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                <p className="mt-1 text-sm text-(--text-muted)">
                   {activeCategory.description}
                 </p>
               </div>
@@ -121,8 +121,8 @@ export default function Skills() {
                     key={skill.name}
                     className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border ${
                       isCore
-                        ? "bg-emerald-500/10 border-emerald-500/30 text-[var(--text-main)]"
-                        : "bg-[var(--bg-secondary)] border-[var(--card-border)] text-[var(--text-muted)]"
+                        ? "bg-emerald-500/10 border-emerald-500/30 text-(--text-main)"
+                        : "bg-(--bg-secondary) border-(--card-border) text-(--text-muted)"
                     }`}
                   >
                     {isCore ? (
@@ -137,7 +137,7 @@ export default function Skills() {
               })}
             </div>
 
-            <div className="flex items-center gap-5 mt-6 pt-4 border-t border-[var(--card-border)] text-xs text-[var(--text-muted)]">
+            <div className="flex items-center gap-5 mt-6 pt-4 border-t border-(--card-border) text-xs text-(--text-muted)">
               <span>
                 <strong className="text-emerald-700 dark:text-emerald-400">
                   {activeCategory.skills.filter(
@@ -148,7 +148,7 @@ export default function Skills() {
               </span>
 
               <span>
-                <strong className="text-[var(--text-main)]">
+                <strong className="text-(--text-main)">
                   {activeCategory.skills.filter(
                     (skill) => skill.level !== "Core",
                   ).length}

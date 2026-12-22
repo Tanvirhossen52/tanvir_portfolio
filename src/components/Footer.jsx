@@ -57,7 +57,7 @@ export default function Footer() {
               <FiLinkedin className="w-4 h-4" />
             </a>
             <a
-              href="https://github.com/tanvir-hossen-dev"
+              href="https://github.com/Tanvirhossen52"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

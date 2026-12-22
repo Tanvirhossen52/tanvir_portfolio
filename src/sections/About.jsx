@@ -11,18 +11,18 @@ import {
 const principles = [
   {
     icon: FiSearch,
-    title: "Root-Cause Thinking",
-    description: "Trace problems systematically from logs to database.",
+    title: "AI Workflows & Knowledge Search",
+    description: "OpenAI integrations, RAG pipelines, and vector-backed automation grounded in your data.",
   },
   {
     icon: FiCode,
-    title: "Fundamentals First",
-    description: "Use clean logic, raw SQL, and simple architecture.",
+    title: "SaaS & Multi-Role Platforms:",
+    description: "End-to-end products using TypeScript, Next.js, React, Node/Express/NestJS, and PostgreSQL/Prisma.",
   },
   {
     icon: FiShield,
-    title: "Production Pragmatism",
-    description: "Build maintainable solutions that can scale.",
+    title: "Production-Ready Delivery",
+    description: "Redis caching, Docker/NGINX containerization, and AWS/CI/CD workflows built for real traffic.",
   },
 ];
 
@@ -70,11 +70,11 @@ export default function About() {
         <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-(--card-border)">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-(--text-main)">
-              Tanvir Hossen
+              I'm Tanvir Hossen
             </h3>
 
             <p className="text-xs text-(--text-muted) mt-0.5">
-              Full-Stack Web Developer
+               a Full-Stack Software Engineer 
             </p>
           </div>
 
@@ -85,12 +85,13 @@ export default function About() {
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-(--text-muted)">
-          I build complete web applications using{" "}
+         who turns business bottlenecks into shipped web products and practical AI solutions. My focus is simple: 
+
+
           <span className="text-(--text-main) font-medium">
-            React, TypeScript, Node.js, Express, and PostgreSQL
+            clean architecture, predictable data, and software that stays stable in production.
           </span>
-          . My approach focuses on clean interfaces, structured REST APIs,
-          JWT authentication, and normalized database design.
+        <span className=" font-medium">  Why Clients Trust My Process:</span> Before writing software, I worked in industrial operations where downtime had real consequences. That mindset shapes every project I build—diagnose the root problem first, design resilient APIs and schemas, and keep edge cases under control.
         </p>
 
         <div className="flex flex-wrap gap-2 mt-3">
@@ -133,7 +134,7 @@ export default function About() {
       <article className="lg:col-span-5 rounded-3xl border border-(--card-border) bg-(--card-bg) backdrop-blur-xl p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-(--card-border)">
           <h3 className="text-lg font-bold text-(--text-main)">
-            Engineering Principles
+            What I Deliver
           </h3>
 
           <Link

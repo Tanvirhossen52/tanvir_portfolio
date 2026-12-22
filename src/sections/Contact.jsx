@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-4 sm:py-6 lg:py-10">
       <div
-        className="emerald-radial-glow pointer-events-none absolute top-1/4 -left-24 w-100 h-100 rounded-full blur-3xl opacity-65"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_30%,rgba(16,185,129,.14),transparent_55%)]"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -145,7 +145,7 @@ export default function Contact() {
                     href="mailto:tanvir.hossen.dev@example.com"
                     className="font-mono hover:text-emerald-400 transition-colors mt-0.5 block"
                   >
-                    tanvir.hossen.dev@example.com
+                    tanvirevan565291@gmail.com
                   </a>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function Contact() {
 
             <div className="pt-4 border-t border-(--card-border) flex flex-wrap gap-2.5">
               <a
-                href="https://www.linkedin.com/in/tanvir-hossen-dev"
+               href="https://www.linkedin.com/in/tanvir-hossen-dev"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/12 text-(--text-accent) border border-emerald-500/35 hover:bg-emerald-500 hover:text-emerald-base transition-all"
@@ -162,7 +162,7 @@ export default function Contact() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://github.com/tanvir-hossen-dev"
+                href="https://github.com/Tanvirhossen52"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-(--bg-secondary) text-(--text-main) border border-(--card-border) hover:border-emerald-500/45 hover:text-emerald-400 transition-all"
